@@ -1,21 +1,11 @@
-version: "3.8"
-
 services:
   proxy:
-    build: .
+    image: tarampampam/3proxy:latest
     container_name: http-proxy
     restart: unless-stopped
     ports:
       - "3128:3128"
     environment:
-      # Задайте свои логин/пароль здесь или через .env
-      - PROXY_USER=proxyuser
+      - PROXY_LOGIN=proxyuser
       - PROXY_PASSWORD=proxypass
-    volumes:
-      - squid-cache:/var/spool/squid
-      - squid-logs:/var/log/squid
-
-volumes:
-  squid-cache:
-  squid-logs:
 
